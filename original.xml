@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="LoginView">
+    <Title>Jain Mitra Login</Title>
+    <RootElement>
+      <ScrollContainer id="MainScrollContainer" width="100%" height="100%" contentPadding="0px" horizontalScrollingMode="None">
+        <MatrixLayout id="PageLayout" rowCount="3" colCount="1" width="100%" cellPadding="0" cellSpacing="0">
+          <!-- Top Header Section (red/gradient background) -->
+          <MatrixRow>
+            <MatrixData colSpan="1">
+              <FlowLayout id="TopHeaderArea" width="100%" backgroundDesign="Header" padding="1.5rem 1.5rem 3rem 1.5rem">
+                <TextView id="LogoText" text="Jain Mitra" design="Header1" textColor="White" />
+                <TextView id="ConnectText" text="Connect with friends!" design="Header2" textColor="White" padding="1rem 0 0 0" />
+                <TextView id="ShareText" text="Share what's new and life moments with your friends." design="Standard" textColor="Light" />
+              </FlowLayout>
+            </MatrixData>
+          </MatrixRow>
+
+          <!-- Main Content Section (white background) -->
+          <MatrixRow>
+            <MatrixData colSpan="1">
+              <FlowLayout id="MainContentArea" width="100%" padding="1.5rem 1.5rem 1rem 1.5rem" backgroundDesign="Standard">
+                <TextView id="WelcomeBackHeader" text="Welcome back!" design="Header1" semanticColor="Negative" />
+                <TextView id="CreateAccountText" text="Create your Jain Mitra Account!" design="Label" padding="0 0 1rem 0" />
+
+                <FormContainer id="LoginForm" colCount="1" width="100%">
+                  <FormElement id="UsernameElement" labelFor="UsernameField">
+                    <Label id="UsernameLabel" text="Username" labelFor="UsernameField" />
+                    <InputField id="UsernameField" value="{/LoginData.username}" width="100%" placeholder="Enter username" />
+                  </FormElement>
+                  <FormElement id="PasswordElement" labelFor="PasswordField">
+                    <Label id="PasswordLabel" text="Password" labelFor="PasswordField" />
+                    <InputField id="PasswordField" value="{/LoginData.password}" width="100%" type="password" placeholder="Enter password" />
+                  </FormElement>
+                </FormContainer>
+
+                <MatrixLayout id="OptionsLayout" rowCount="1" colCount="2" width="100%" cellPadding="0 0 1rem 0" cellSpacing="0">
+                  <MatrixRow>
+                    <MatrixData colSpan="1">
+                      <CheckBox id="RememberDeviceCheckbox" text="Remember this device" checked="{/LoginData.rememberDevice}" onAction="onToggleRememberDevice" />
+                    </MatrixData>
+                    <MatrixData colSpan="1" hAlign="Right">
+                      <Button id="ForgotPasswordButton" text="Forgot Password?" design="Transparent" onAction="onActionForgotPassword" />
+                    </MatrixData>
+                  </MatrixRow>
+                </MatrixLayout>
+
+                <Button id="LoginButton" text="Login" width="100%" design="Emphasized" onAction="onActionLogin" />
+
+                <FlowLayout id="SocialLoginDivider" width="100%" hAlign="Center" padding="1.5rem 0 1.5rem 0">
+                  <TextView id="OrLoginWithText" text="Or login with" design="Label" />
+                </FlowLayout>
+
+                <Button id="SignInWithGoogleButton" text="Sign in with Google" width="100%" design="Standard" imageSource="~sap/public/bc/webdynpro/sap/public/images/google_icon.gif" onAction="onActionSignInWithGoogle" />
+
+                <FlowLayout id="RegisterSection" width="100%" hAlign="Center" padding="1.5rem 0 0 0">
+                  <TextView id="DontHaveAccountText" text="Don't have an account?" design="Label" />
+                  <Button id="RegisterLink" text="Register" design="Transparent" onAction="onActionRegister" />
+                </FlowLayout>
+              </FlowLayout>
+            </MatrixData>
+          </MatrixRow>
+
+          <!-- Avatar Carousel & HQ Section -->
+          <MatrixRow>
+            <MatrixData colSpan="1">
+              <FlowLayout id="AvatarCarouselArea" width="100%" hAlign="Center" padding="2rem 0 2rem 0">
+                  <Image id="Avatar1" src="~sap/public/bc/webdynpro/sap/public/images/person_icon.gif" tooltip="User 1" width="50px" height="50px" rounding="Circle" />
+                  <Image id="Avatar2" src="~sap/public/bc/webdynpro/sap/public/images/person_icon.gif" tooltip="User 2" width="50px" height="50px" rounding="Circle" />
+                  <Image id="Avatar3" src="~sap/public/bc/webdynpro/sap/public/images/person_icon.gif" tooltip="User 3" width="50px" height="50px" rounding="Circle" />
+                  <Image id="Avatar4" src="~sap/public/bc/webdynpro/sap/public/images/person_icon.gif" tooltip="User 4" width="50px" height="50px" rounding="Circle" />
+                  <Image id="Avatar5" src="~sap/public/bc/webdynpro/sap/public/images/person_icon.gif" tooltip="User 5" width="50px" height="50px" rounding="Circle" />
+                  <TextView id="HQText" text="HQ" design="Header2" semanticColor="Contrast" padding="0 0 0 0.5rem" />
+              </FlowLayout>
+            </MatrixData>
+          </MatrixRow>
+        </MatrixLayout>
+      </ScrollContainer>
+    </RootElement>
+  </View>
+  <Controller name="LoginViewController">
+    <Methods>
+      <Method name="onActionLogin" signature="">
+        <!-- Business logic for user login. -->
+        <!-- Example: Read username and password from context, call a backend service to authenticate. -->
+        <!-- IF successful, navigate to the main application. -->
+        <!-- ELSE, display an error message (e.g., using MessageArea or simple TextView). -->
+      </Method>
+      <Method name="onActionForgotPassword" signature="">
+        <!-- Business logic for navigating to the forgot password screen. -->
+        <!-- Example: Fire an outbound plug to navigate to a "ForgotPassword" view or component. -->
+      </Method>
+      <Method name="onToggleRememberDevice" signature="I_CHECKED type ABAP_BOOL">
+        <!-- Business logic for handling the "Remember this device" checkbox state. -->
+        <!-- Example: Update the context attribute /LoginData.rememberDevice with I_CHECKED value. -->
+        <!-- This state might be used for persistent login or pre-filling username next time. -->
+      </Method>
+      <Method name="onActionSignInWithGoogle" signature="">
+        <!-- Business logic for initiating Google OAuth/Sign-in flow. -->
+        <!-- Example: Trigger a redirect to Google's authentication page, potentially via an external URL. -->
+        <!-- This might involve a separate external alias or a special service call. -->
+      </Method>
+      <Method name="onActionRegister" signature="">
+        <!-- Business logic for navigating to the user registration screen. -->
+        <!-- Example: Fire an outbound plug to navigate to a "Register" view or component. -->
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
